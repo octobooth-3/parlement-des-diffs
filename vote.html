@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111713">
+  <title>Voter · Le Parlement des Diffs</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/shared.js" defer></script>
+  <script src="/vote.js" defer></script>
+</head>
+<body class="voter-body">
+  <div class="voter-shell">
+    <header class="voter-header">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+          <path d="M5 31a16 16 0 0 1 32 0M10 31a11 11 0 0 1 22 0M15 31a6 6 0 0 1 12 0M21 5v5M5 31h32" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>LE PARLEMENT<br><strong>DES DIFFS</strong></span>
+      </div>
+      <span class="live-pill"><span class="live-dot"></span> EN DIRECT</span>
+    </header>
+    <main>
+      <div class="voter-hero">
+        <p class="eyebrow"><span class="eyebrow-line"></span> LA TRIBUNE DU PUBLIC</p>
+        <h1>À vous de <em>trancher.</em></h1>
+        <p>Écoutez les deux camps. Examinez la diff. Puis faites entendre votre voix.</p>
+      </div>
+      <div class="voter-session">
+        <span id="voter-round">SÉANCE 01</span><span class="meta-divider"></span><span id="voter-file">Chargement…</span>
+        <span class="voter-status" id="voter-status">CONNEXION…</span>
+      </div>
+      <p class="notice voter-notice" id="voter-notice" role="status" hidden></p>
+      <section class="waiting-card" id="waiting-card" aria-live="polite">
+        <div class="waiting-icon" aria-hidden="true">✳</div>
+        <div><h2>Le débat se prépare.</h2><p>Cette page se mettra à jour automatiquement dès que les IA auront terminé.</p></div>
+      </section>
+      <section class="ballot" id="ballot" aria-label="Arguments et vote" hidden>
+        <p class="ballot-kicker">QUEL CAMP VOUS CONVAINC ?</p>
+        <article class="ballot-card ballot-for">
+          <div class="ballot-card-title"><span class="ballot-icon">↗</span><div><p>LE PLAIDOYER</p><h2>Pour la diff</h2></div></div>
+          <p class="ballot-argument" id="voter-for-opening"></p>
+          <div class="ballot-reply"><span>DROIT DE RÉPONSE</span><p id="voter-for-rebuttal"></p></div>
+          <button class="ballot-button" id="vote-for" type="button" data-choice="for">Voter pour <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="ballot-card ballot-against">
+          <div class="ballot-card-title"><span class="ballot-icon">↙</span><div><p>LA CONTRADICTION</p><h2>Contre la diff</h2></div></div>
+          <p class="ballot-argument" id="voter-against-opening"></p>
+          <div class="ballot-reply"><span>DROIT DE RÉPONSE</span><p id="voter-against-rebuttal"></p></div>
+          <button class="ballot-button" id="vote-against" type="button" data-choice="against">Voter contre <span aria-hidden="true">↗</span></button>
+        </article>
+        <p class="your-vote" id="your-vote" aria-live="polite"></p>
+        <div class="voter-results">
+          <div><span>POUR</span><strong id="voter-for-count">0</strong></div>
+          <div><span>VOIX DU PUBLIC</span><strong id="voter-outcome">VOTE EN COURS</strong></div>
+          <div><span>CONTRE</span><strong id="voter-against-count">0</strong></div>
+        </div>
+      </section>
+      <details class="voter-diff">
+        <summary>Examiner la diff <span aria-hidden="true">＋</span></summary>
+        <pre class="diff-view"><code id="voter-diff-content"></code></pre>
+      </details>
+      <p class="voter-footer">Un vote par navigateur, modifiable jusqu'à la clôture.<br>Le résultat est consultatif et ne modifie pas la PR.</p>
+    </main>
+  </div>
+</body>
+</html>

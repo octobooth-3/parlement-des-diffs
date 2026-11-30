@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111713">
+  <title>Le Parlement des Diffs</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/shared.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Le Parlement des Diffs, accueil">
+        <svg class="brand-mark" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+          <path d="M5 31a16 16 0 0 1 32 0M10 31a11 11 0 0 1 22 0M15 31a6 6 0 0 1 12 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M21 5v5M5 31h32" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>LE PARLEMENT<br><strong>DES DIFFS</strong></span>
+      </a>
+      <div class="topbar-right">
+        <span class="topbar-caption">L'ASSEMBLÉE DU CODE</span>
+        <span class="live-pill"><span class="live-dot"></span> SÉANCE OUVERTE</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> UNE DIFF. DEUX VOIX. VOTRE VERDICT.</p>
+          <h1>Le code <em>à la barre.</em></h1>
+          <p class="hero-description">Deux IA confrontent leurs arguments sur une pull request.<br class="desktop-break"> Puis le public prend la parole.</p>
+        </div>
+        <svg class="chamber-art" viewBox="0 0 300 150" fill="none" aria-hidden="true">
+          <path d="M26 139a124 124 0 0 1 248 0M52 139a98 98 0 0 1 196 0M78 139a72 72 0 0 1 144 0" stroke="currentColor" stroke-width="1"/>
+          <g fill="#c6e8aa">
+            <circle cx="27" cy="124" r="4"/><circle cx="33" cy="99" r="4"/><circle cx="44" cy="77" r="4"/><circle cx="61" cy="57" r="4"/><circle cx="82" cy="41" r="4"/><circle cx="106" cy="31" r="4"/>
+            <circle cx="54" cy="124" r="4"/><circle cx="62" cy="101" r="4"/><circle cx="76" cy="82" r="4"/><circle cx="95" cy="67" r="4"/><circle cx="117" cy="58" r="4"/>
+            <circle cx="81" cy="124" r="4"/><circle cx="92" cy="102" r="4"/><circle cx="110" cy="86" r="4"/><circle cx="132" cy="77" r="4"/>
+          </g>
+          <g fill="#edaa93">
+            <circle cx="194" cy="31" r="4"/><circle cx="218" cy="41" r="4"/><circle cx="239" cy="57" r="4"/><circle cx="256" cy="77" r="4"/><circle cx="267" cy="99" r="4"/><circle cx="273" cy="124" r="4"/>
+            <circle cx="183" cy="58" r="4"/><circle cx="205" cy="67" r="4"/><circle cx="224" cy="82" r="4"/><circle cx="238" cy="101" r="4"/><circle cx="246" cy="124" r="4"/>
+            <circle cx="168" cy="77" r="4"/><circle cx="190" cy="86" r="4"/><circle cx="208" cy="102" r="4"/><circle cx="219" cy="124" r="4"/>
+          </g>
+          <path d="M128 139a22 22 0 0 1 44 0" stroke="#e9ddbd" stroke-width="1.5"/>
+          <circle cx="150" cy="139" r="4" fill="#e9ddbd"/>
+        </svg>
+      </section>
+
+      <div class="session-bar">
+        <div class="session-meta">
+          <span class="session-number" id="round-label">SÉANCE 01</span>
+          <span class="meta-divider"></span>
+          <span class="meta-file" id="session-file">demo.diff</span>
+          <span class="source-tag" id="source-tag">DÉMONSTRATION</span>
+        </div>
+        <div class="session-actions">
+          <details class="import-menu" id="import-menu">
+            <summary class="button button-outline">Changer la diff <span aria-hidden="true">⌄</span></summary>
+            <div class="import-panel">
+              <p class="import-title">CHARGER UNE PULL REQUEST</p>
+              <label for="pr-url">URL GitHub de la PR</label>
+              <div class="import-row">
+                <input id="pr-url" type="url" placeholder="https://github.com/org/repo/pull/42" autocomplete="off">
+                <button class="button button-small" id="load-pr" type="button">Charger</button>
+              </div>
+              <p class="import-hint">Utilise l'authentification GitHub CLI de cet ordinateur.</p>
+              <div class="import-separator"><span>OU</span></div>
+              <label class="file-label" for="diff-file">Importer un fichier .diff ou .patch <span>↗</span></label>
+              <input id="diff-file" class="file-input" type="file" accept=".diff,.patch,text/plain">
+              <button class="text-button" id="reset-demo" type="button">Revenir à la diff de démonstration</button>
+            </div>
+          </details>
+          <button class="button button-primary" id="start-debate" type="button">Lancer le débat <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+
+      <p class="notice" id="notice" role="status" hidden></p>
+      <p class="privacy-note">La diff est envoyée à GitHub Copilot au lancement et visible par les participants : n'utilisez pas de secrets ni de code confidentiel.</p>
+
+      <div class="workspace-grid">
+        <div class="main-column">
+          <section aria-labelledby="debate-title">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker"><span>01</span> LE DÉBAT</p>
+                <h2 id="debate-title">La parole est aux IA<span class="period">.</span></h2>
+                <p class="section-description">Une lecture, deux positions, un droit de réponse.</p>
+              </div>
+              <span class="phase-pill" id="phase-label" aria-live="polite">EN ATTENTE</span>
+            </div>
+
+            <div class="debate-grid">
+              <article class="debate-card for-card" aria-labelledby="for-title">
+                <div class="card-topline"><span>LE PLAIDOYER</span><span class="card-index">01 / 02</span></div>
+                <div class="stance-heading">
+                  <div class="stance-symbol" aria-hidden="true">↗</div>
+                  <div><p>AGENT IA</p><h3 id="for-title">Pour la diff</h3></div>
+                </div>
+                <p class="stance-description">La défense plaide pour l'approche, sous conditions si nécessaire.</p>
+                <div class="argument-block">
+                  <p class="argument-label">INTERVENTION</p>
+                  <p class="argument-text" id="for-opening">Le plaidoyer apparaîtra ici après le lancement du débat.</p>
+                </div>
+                <div class="argument-block reply-block" id="for-reply-block" hidden>
+                  <p class="argument-label">DROIT DE RÉPONSE</p>
+                  <p class="argument-text" id="for-rebuttal"></p>
+                </div>
+              </article>
+              <article class="debate-card against-card" aria-labelledby="against-title">
+                <div class="card-topline"><span>LA CONTRADICTION</span><span class="card-index">02 / 02</span></div>
+                <div class="stance-heading">
+                  <div class="stance-symbol" aria-hidden="true">↙</div>
+                  <div><p>AGENT IA</p><h3 id="against-title">Contre la diff</h3></div>
+                </div>
+                <p class="stance-description">L'opposition pointe les risques et les défauts de la proposition.</p>
+                <div class="argument-block">
+                  <p class="argument-label">INTERVENTION</p>
+                  <p class="argument-text" id="against-opening">La contradiction apparaîtra ici après le lancement du débat.</p>
+                </div>
+                <div class="argument-block reply-block" id="against-reply-block" hidden>
+                  <p class="argument-label">DROIT DE RÉPONSE</p>
+                  <p class="argument-text" id="against-rebuttal"></p>
+                </div>
+              </article>
+              <span class="versus" aria-hidden="true">VS</span>
+            </div>
+            <p class="error-banner" id="debate-error" role="alert" hidden></p>
+          </section>
+
+          <section class="evidence" aria-labelledby="diff-title">
+            <div class="evidence-heading">
+              <div>
+                <p class="section-kicker"><span>03</span> LA PIÈCE À CONVICTION</p>
+                <h2 id="diff-title">La diff en question<span class="period">.</span></h2>
+              </div>
+              <a class="download-link" href="/demo.diff" download>Télécharger la démo <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="code-window">
+              <div class="code-topbar">
+                <div><span class="file-dot"></span><strong id="diff-filename">demo.diff</strong></div>
+                <span id="diff-stats"></span>
+              </div>
+              <pre class="diff-view" aria-label="Contenu de la diff"><code id="diff-content"></code></pre>
+            </div>
+          </section>
+        </div>
+
+        <aside class="audience-panel" aria-labelledby="audience-title">
+          <div class="audience-topline"><span>02 / LA TRIBUNE</span><span class="audience-live"><span></span> EN DIRECT</span></div>
+          <h2 id="audience-title">Le public<br><em>a la parole.</em></h2>
+          <p class="audience-intro">Scannez le QR code pour écouter les arguments et choisir votre camp.</p>
+          <div class="qr-card">
+            <img id="qr-code" src="/qr.svg" alt="QR code pour rejoindre le vote">
+          </div>
+          <div class="join-link">
+            <span>LIEN DE PARTICIPATION</span>
+            <button id="copy-link" type="button" aria-label="Copier le lien de participation">COPIER ↗</button>
+            <a id="room-url" href="#">Chargement…</a>
+          </div>
+          <div class="vote-divider"></div>
+          <div class="vote-heading"><span>LE VOTE DU PUBLIC</span><span id="vote-status">EN ATTENTE</span></div>
+          <div class="vote-numbers"><span class="for-number" id="for-count">0</span><span>VOIX</span><span class="against-number" id="against-count">0</span></div>
+          <div class="vote-bar" id="vote-bar" data-empty="true">
+            <progress id="for-progress" max="100" value="0" aria-label="Pourcentage des voix pour"></progress>
+          </div>
+          <div class="vote-labels"><span>POUR <strong id="for-percent">—</strong></span><span>CONTRE <strong id="against-percent">—</strong></span></div>
+          <p class="result-text" id="result-text" aria-live="polite">Le vote s'ouvrira après le débat.</p>
+          <button class="button button-audience" id="toggle-voting" type="button" disabled>Clore le vote <span aria-hidden="true">↗</span></button>
+          <p class="audience-footnote">1 vote par navigateur, modifiable tant que le vote est ouvert. Même réseau local requis.</p>
+        </aside>
+      </div>
+      <footer class="footer"><span>LE PARLEMENT DES DIFFS</span><span>Un verdict consultatif · Aucune PR n'est modifiée</span></footer>
+    </main>
+  </div>
+</body>
+</html>
